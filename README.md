@@ -58,19 +58,21 @@ python3 tools/audit.py      # 4개 뷰포트 오버플로 0·콘솔 에러 0·�
 python3 tools/render.py     # preview_*.png, assets/og.png
 ```
 
-## 배포 (아직 하지 않음)
+## 배포
 
-배포는 공개 행위이므로 사용자 승인 후에 진행합니다. 두 경로 모두 빌드 명령이 필요 없습니다.
+공개 저장소: `https://github.com/hamos-2/kblbot-landing` (public, `main`)
 
-### A. Cloudflare Pages (권장, 루트 도메인)
+### A. Cloudflare Pages (루트 도메인, 배포 대상)
 
 프로젝트 이름을 `kblbot-kr`로 만들면 `https://kblbot-kr.pages.dev/`가 루트 경로로 잡혀
 canonical·sitemap·JSON-LD가 `https://kblbot-kr.pages.dev/` 그대로 맞습니다.
 
-1. GitHub에 이 폴더를 공개 저장소 `hamos-2/kblbot-landing`으로 푸시
-2. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → `kblbot-landing` 선택
-3. Framework preset `None`, Build command 비움, Build output directory `/`
-4. Deploy 후 `https://kblbot-kr.pages.dev/` 확인, 이후 `robots.txt`·`sitemap.xml`·`assets/og.png` 200 확인
+저장소에는 개발·검수 파일이 함께 있으므로, 배포 디렉터리는 `build_public.sh`가 만드는 `dist/`를 씁니다.
+
+1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → `hamos-2/kblbot-landing` 선택
+2. Framework preset `None`, Build command `sh build_public.sh`, Build output directory `dist`
+3. Zero Trust Access는 걸지 않음(누구나 열람하는 공개 페이지)
+4. Deploy 후 `https://kblbot-kr.pages.dev/` 확인, 이후 `robots.txt`·`sitemap.xml`·`llms.txt`·`assets/og.png` 200 확인
 5. (선택) Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출
 
 ### B. GitHub Pages (대체, 대시보드 클릭 없이 CLI로 가능)
