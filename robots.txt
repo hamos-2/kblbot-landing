@@ -1,0 +1,45 @@
+# KBL봇 랜딩 페이지 (검색·AI 인용용 공개 정적 페이지)
+#
+# 검색 엔진과 AI 검색(GEO) 모두 인용을 허용합니다.
+# 아래는 대표적인 크롤러이며, User-agent: * 규칙으로 나머지도 함께 허용됩니다.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://kblbot-kr.pages.dev/sitemap.xml

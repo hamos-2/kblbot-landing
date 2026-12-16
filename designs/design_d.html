@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBL봇 | 카카오톡으로 보는 프로농구 실시간 스코어·일정·순위</title>
+<meta name="description" content="KBL봇은 카카오톡에서 프로농구(KBL) 실시간 스코어, 오늘 경기 일정, 팀·선수 순위, 승부예측을 조회하는 챗봇입니다. #SK처럼 팀 이름을 붙여 보내면 그 팀 경기만 바로 확인할 수 있습니다.">
+<link rel="canonical" href="https://kblbot-kr.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07090D">
+<meta name="author" content="KBL봇">
+<meta name="keywords" content="KBL봇, KBL 챗봇, 프로농구 스코어, 카카오톡 봇, KBL 일정, KBL 순위, 농구 승부예측">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KBL봇">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="KBL봇 | 카카오톡으로 보는 프로농구 실시간 스코어·일정·순위">
+<meta property="og:description" content="크블 보다가 스코어·순위 매번 찾아보기 귀찮아서 직접 만든 카톡 봇. 오늘 경기 일정, 실시간 스코어, 팀·선수 순위, 승부예측까지 카카오톡에서.">
+<meta property="og:url" content="https://kblbot-kr.pages.dev/">
+<meta property="og:image" content="https://kblbot-kr.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KBL봇, 카카오톡으로 보는 프로농구 실시간 스코어·일정·순위">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KBL봇 | 카카오톡으로 보는 프로농구 실시간 스코어·일정·순위">
+<meta name="twitter:description" content="오늘 경기 일정, 실시간 스코어, 팀·선수 순위, 승부예측까지. 카카오톡 채널 추가 한 번으로 쓰는 KBL 챗봇.">
+<meta name="twitter:image" content="https://kblbot-kr.pages.dev/assets/og.png">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kblbot-kr.pages.dev/#app",
+      "name": "KBL봇",
+      "alternateName": ["KBL 봇", "크블봇", "KBL 카카오톡 봇", "프로농구 카카오톡 챗봇"],
+      "applicationCategory": "SportsApplication",
+      "applicationSubCategory": "카카오톡 챗봇",
+      "operatingSystem": "KakaoTalk (카카오톡)",
+      "url": "https://kblbot-kr.pages.dev/",
+      "description": "KBL봇은 카카오톡에서 프로농구(KBL)의 실시간 경기 스코어, 경기 일정, 팀·선수 순위, 승부예측을 조회할 수 있는 챗봇입니다.",
+      "inLanguage": "ko-KR",
+      "image": "https://kblbot-kr.pages.dev/assets/og.png",
+      "featureList": [
+        "오늘 경기 일정과 실시간 스코어 조회",
+        "#팀이름 검색으로 팀 경기 일정·맞대결 조회 (예: #SK, #KT vs LG)",
+        "10개 구단 승률·게임차 팀 순위와 득점·리바운드·어시스트·3점·스틸 선수 순위 TOP 5",
+        "경기 뉴스·주요장면 안내와 승부예측 응원하기 투표"
+      ],
+      "sameAs": [
+        "https://pf.kakao.com/_pxgeWX",
+        "https://www.instagram.com/kblbot_kr/",
+        "https://www.threads.com/@kblbot_kr"
+      ],
+      "publisher": {"@type": "Organization", "name": "KBL봇", "url": "https://kblbot-kr.pages.dev/"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kblbot-kr.pages.dev/#faq",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {"@type": "Question", "name": "KBL봇은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "KBL봇은 카카오톡에서 프로농구(KBL)의 실시간 경기 스코어, 경기 일정, 팀·선수 순위, 승부예측을 조회할 수 있는 챗봇입니다. 별도 앱 설치 없이 카카오톡 채널을 추가하면 사용할 수 있습니다."}},
+        {"@type": "Question", "name": "KBL봇에서 어떤 정보를 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 경기 일정과 실시간 스코어, 팀 이름으로 찾는 경기 일정(#SK, #KT vs LG 등), 10개 구단 승률·게임차 팀 순위와 득점·리바운드·어시스트·3점·스틸 선수 순위 TOP 5, 경기 뉴스·주요장면과 승부예측 응원하기 투표를 볼 수 있습니다."}},
+        {"@type": "Question", "name": "팀별 경기와 순위는 어떻게 조회하나요?", "acceptedAnswer": {"@type": "Answer", "text": "카카오톡 채팅창에 # 뒤에 팀 이름을 붙여 보내면 됩니다. #SK는 SK 경기 일정을, #KT vs LG는 두 팀의 맞대결 일정을 보여줍니다. 팀 순위와 선수 순위도 채팅창에서 조회할 수 있습니다."}},
+        {"@type": "Question", "name": "KBL봇은 어떻게 시작하나요?", "acceptedAnswer": {"@type": "Answer", "text": "카카오톡 채널 페이지(pf.kakao.com/_pxgeWX)에서 채널을 추가하거나, 카카오톡 검색창에 ‘KBL봇’을 검색해 채널을 찾은 뒤 채팅창에 ‘일정’을 입력하면 됩니다."}},
+        {"@type": "Question", "name": "KBL봇은 KBL 공식 서비스인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. KBL봇은 KBL 또는 각 구단과 무관한 팬 제작 서비스입니다. 농구 보면서 스코어와 순위를 매번 찾아보기 번거로워 개인이 만든 카카오톡 봇입니다."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#07090D;
+    --panel:#0D1219;
+    --panel-2:#111823;
+    --line:#1C2836;
+    --line-2:#2A3B4F;
+    --text:#F2F7FC;
+    --muted:#8FA3B8;
+    --dim:#5C7188;
+    --orange:#FF6B1A;
+    --cyan:#38BDF8;
+    --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:15px;line-height:1.62;letter-spacing:-0.01em;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(56,189,248,.09) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px}
+  .mono{font-family:var(--mono)}
+
+  header.site{background:rgba(7,9,13,.92);border-bottom:1px solid var(--line)}
+  .site-in{display:flex;align-items:center;justify-content:space-between;height:52px;gap:10px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--mono);font-weight:800;font-size:16px;letter-spacing:-0.02em;color:#fff}
+  .brand .blk{width:26px;height:26px;border-radius:5px;background:var(--orange);color:#07090D;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+  .brand small{display:block;font-family:var(--sans);font-weight:600;font-size:10px;color:var(--muted);letter-spacing:0;line-height:1.2}
+  .top-cta{display:inline-flex;align-items:center;gap:5px;flex:none;text-decoration:none;background:transparent;color:var(--orange);border:1.5px solid var(--orange);font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:6px;font-family:var(--mono)}
+
+  /* 히어로 */
+  .hero{padding:16px 0 4px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-30% -30% auto -30%;height:340px;background:radial-gradient(50% 55% at 50% 10%, rgba(255,107,26,.20), rgba(255,107,26,0) 70%);pointer-events:none}
+  .hero-in{position:relative;z-index:1}
+
+  /* 전광판 스코어보드 */
+  .board{
+    border:1px solid var(--line-2);border-radius:10px;background:#05080C;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.02), 0 18px 40px -28px rgba(0,0,0,.9);
+    overflow:hidden;margin:0 0 14px;
+  }
+  .board-top{display:flex;align-items:center;justify-content:space-between;padding:6px 11px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+  .board-top .live{display:inline-flex;align-items:center;gap:4px;color:var(--orange);font-weight:800}
+  .board-top .live i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px rgba(255,107,26,.9)}
+  .board-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 12px 10px;background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);background-size:5px 5px}
+  .team{display:flex;align-items:center;gap:9px}
+  .team.away{flex-direction:row-reverse;text-align:right}
+  .team .code{font-family:var(--mono);font-weight:900;font-size:24px;line-height:1;letter-spacing:-0.02em}
+  .team.home .code{color:var(--orange)}
+  .team.away .code{color:var(--cyan)}
+  .team .nm{font-size:9.5px;color:var(--muted);line-height:1.3;font-weight:600}
+  .team .nm b{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--dim);font-weight:700}
+  .score{font-family:var(--mono);font-weight:900;font-size:30px;line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;padding:0 4px}
+  .score .colon{color:var(--dim);padding:0 2px;font-size:22px;vertical-align:2px}
+  .board-foot{display:flex;justify-content:space-between;align-items:center;padding:5px 11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--dim)}
+  .board-foot b{color:var(--cyan);font-weight:800}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--orange);border:1px solid rgba(255,107,26,.5);border-radius:4px;padding:3px 8px;background:rgba(255,107,26,.08)}
+  h1{margin:0 0 10px;font-size:27px;line-height:1.26;font-weight:900;letter-spacing:-0.045em}
+  h1 em{font-style:normal;display:inline-block;background:var(--orange);color:#07090D;padding:0 6px;border-radius:4px;transform:translateY(-1px)}
+  .lead{margin:0 0 14px;font-size:13px;line-height:1.6;color:#A6B8CB;max-width:36em}
+  .lead strong{color:#fff;font-weight:800}
+
+  .cta-row{display:flex;gap:8px;margin:0 0 9px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:800;font-size:13.5px;letter-spacing:-0.02em;padding:12px 12px;border-radius:8px;white-space:nowrap}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{flex:1.45;background:var(--orange);color:#0A0C0F;box-shadow:0 0 22px -6px rgba(255,107,26,.55)}
+  .btn-ghost{flex:1;background:rgba(56,189,248,.06);color:var(--cyan);border:1px solid rgba(56,189,248,.5)}
+  .cta-note{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.01em;color:var(--dim)}
+  .cta-note b{color:var(--text)}
+  .cta-note .k{color:var(--cyan);font-weight:800}
+
+  /* 기능 */
+  section{padding:20px 0 4px}
+  h2{margin:0 0 4px;font-size:19px;font-weight:900;letter-spacing:-0.035em;line-height:1.35;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--orange);flex:none}
+  .sub{margin:0 0 11px;color:var(--muted);font-size:12px;font-family:var(--mono);letter-spacing:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{
+    position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:10px;padding:12px 11px 12px;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--orange)}
+  .card:nth-child(2)::before,.card:nth-child(4)::before{background:var(--cyan)}
+  .card .tag{display:inline-block;font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:.1em;color:var(--dim);margin-bottom:7px}
+  .card h3{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.35;color:#F4F8FC;display:flex;align-items:flex-start;gap:6px}
+  .card h3 .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);margin-top:5px;flex:none;box-shadow:0 0 8px rgba(255,107,26,.8)}
+  .card:nth-child(even) h3 .dot{background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.8)}
+  .card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+  .card code{font-family:var(--mono);font-size:10px;font-weight:800;color:#C7EBFF;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);border-radius:3px;padding:0 4px}
+
+  .quote{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:2px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(13,18,25,.85)}
+  .quote p{margin:0;font-size:13.5px;line-height:1.55;color:#DCE8F4;font-weight:600}
+  .quote cite{display:block;margin-top:5px;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em}
+  .def{margin-top:10px;padding:13px 14px;border:1px solid var(--line-2);border-radius:10px;background:#05080C}
+  .def h2{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--cyan);margin:0 0 5px}
+  .def h2::before{display:none}
+  .def p{margin:0;font-size:14px;line-height:1.6;color:#EDF4FB;font-weight:600}
+
+  ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px 11px 46px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  ol.steps li::before{content:"0" counter(s);position:absolute;left:11px;top:11px;font-family:var(--mono);font-size:14px;font-weight:900;color:var(--orange);letter-spacing:-0.02em}
+  ol.steps b.lb{display:block;color:#F2F7FC;font-size:13.5px;font-weight:800;margin-bottom:1px}
+  ol.steps b{color:#fff}
+  ol.steps code{font-family:var(--mono);font-size:11.5px;font-weight:800;color:#C7EBFF;background:rgba(56,189,248,.12);border-radius:3px;padding:1px 4px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .chips li{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--text);border:1px solid var(--line-2);background:#05080C;border-radius:5px;padding:5px 9px}
+  .chips li::before{content:"#";color:var(--orange);margin-right:1px}
+  .chips li.plain::before{content:""}
+
+  .facts{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .facts div{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .facts div:last-child{border-bottom:0}
+  .facts dt{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:.04em;padding-top:2px}
+  .facts dd{margin:0;color:#DCE7F2}
+
+  .faq{display:grid;gap:7px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:0 13px}
+  summary{cursor:pointer;list-style:none;padding:11px 24px 11px 0;position:relative;font-weight:800;font-size:13px;color:#EDF4FB}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:1px;top:50%;transform:translateY(-50%);font-family:var(--mono);color:var(--orange);font-weight:800;font-size:15px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details .a{margin:0;padding:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.62}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);background:#04060A;padding:22px 0 30px}
+  .disc{margin:0 0 13px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:10.5px;color:#A8BACB;line-height:1.55}
+  .sns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px;padding:0;list-style:none}
+  .sns a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:700;color:#DCE7F2;border:1px solid var(--line-2);border-radius:6px;padding:6px 10px}
+  .sns svg{width:13px;height:13px}
+  .fine{margin:0;font-family:var(--mono);font-size:9.5px;color:var(--dim);line-height:1.6}
+
+  @media (min-width:640px){
+    .wrap{padding:0 26px}
+    h1{font-size:40px}
+    .lead{font-size:16px}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .card{padding:16px}
+    .card h3{font-size:15px}
+    .card p{font-size:13px}
+    .board-grid{padding:14px 18px}
+    .score{font-size:40px}
+    .team .code{font-size:30px}
+    section{padding:36px 0 6px}
+    h2{font-size:24px}
+  }
+  @media (min-width:900px){
+    .hero-in{display:grid;grid-template-columns:1.05fr .95fr;column-gap:38px;align-items:center}
+    .hero-copy{order:2}
+    .board{order:1;margin:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="/" aria-label="KBL봇 홈">
+      <span class="blk">KBL</span>
+      <span>KBL봇<small>카카오톡 프로농구 챗봇</small></span>
+    </a>
+    <a class="top-cta" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">채널 추가 →</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="board" role="img" aria-label="전광판 스타일 예시 스코어보드: SK 84 대 KT 79, 4쿼터 01:12">
+        <div class="board-top">
+          <span>KBL REGULAR SEASON · <b style="color:var(--dim)">예시</b></span>
+          <span class="live"><i></i>LIVE</span>
+        </div>
+        <div class="board-grid">
+          <div class="team home">
+            <span class="code">SK</span>
+            <span class="nm"><b>HOME</b>서울 SK</span>
+          </div>
+          <div class="score">84<span class="colon">:</span>79</div>
+          <div class="team away">
+            <span class="code">KT</span>
+            <span class="nm"><b>AWAY</b>수원 KT</span>
+          </div>
+        </div>
+        <div class="board-foot">
+          <span>4Q <b>01:12</b></span>
+          <span>SHOT CLOCK <b>14</b></span>
+          <span>SK +5</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">FAN-MADE KAKAOTALK BOT</p>
+        <h1><em>KBL봇</em>으로 보는 프로농구 실시간 스코어·일정·순위</h1>
+        <p class="lead">오늘 경기 점수, 팀별 일정, 10개 구단 순위, 선수 순위 TOP 5까지만 봐도 충분한데 매번 검색하는 게 번거로워서 만들었습니다. <strong>카카오톡 채널 추가 한 번</strong>이면 끝납니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+            카카오톡 채널 추가하고 바로 쓰기
+          </a>
+          <a class="btn btn-ghost" href="#howto">사용 방법</a>
+        </div>
+        <p class="cta-note">앱 설치 없이 카카오톡에서 바로 열립니다. 채팅창에 <span class="k">일정</span>만 입력해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>무엇을 할 수 있나요</h2>
+      <p class="sub">지금 동작하는 기능만 정리했습니다.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">LIVE SCORE</span>
+          <h3><span class="dot"></span>오늘 경기 일정 &amp; 실시간 스코어</h3>
+          <p>오늘 열리는 KBL 경기와 진행 중인 경기의 실시간 점수를 카카오톡에서 바로 확인합니다.</p>
+        </article>
+        <article class="card">
+          <span class="tag">SEARCH</span>
+          <h3><span class="dot"></span>#팀이름 검색</h3>
+          <p><code>#SK</code>처럼 팀 이름을 붙여 보내면 그 팀 경기 일정을, <code>#KT vs LG</code>처럼 보내면 두 팀 맞대결 일정을 찾아줍니다. 10개 구단 약칭과 정식 이름을 모두 알아듣습니다.</p>
+        </article>
+        <article class="card">
+          <span class="tag">RANKING</span>
+          <h3><span class="dot"></span>팀 순위 &amp; 선수 순위 TOP 5</h3>
+          <p>10개 구단 승률·게임차 순위와 함께 득점·리바운드·어시스트·3점·스틸 5개 부문 선수 순위 TOP 5를 보여줍니다.</p>
+        </article>
+        <article class="card">
+          <span class="tag">PREDICT</span>
+          <h3><span class="dot"></span>경기 뉴스·주요장면 &amp; 승부예측</h3>
+          <p>경기 전후 주요 소식과 주요 장면을 전하고, 응원하기 투표로 승부예측에 참여할 수 있습니다.</p>
+        </article>
+      </div>
+      <figure class="quote" role="figure">
+        <p>“크블 보다가 스코어·순위 매번 찾아보기 귀찮아서 직접 만든 카톡 봇”</p>
+        <cite>— KBL봇 제작자</cite>
+      </figure>
+      <div class="def">
+        <h2>한 줄 정의</h2>
+        <p id="definition">KBL봇은 카카오톡에서 프로농구(KBL)의 실시간 경기 스코어, 경기 일정, 팀·선수 순위, 승부예측을 조회할 수 있는 챗봇입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <h2>사용 방법</h2>
+      <p class="sub">채널만 추가하면 바로 쓸 수 있습니다.</p>
+      <ol class="steps">
+        <li><b class="lb">채널 추가</b>아래 버튼으로 카카오톡 채널을 추가합니다. 카카오톡 검색창에 <b>‘KBL봇’</b>을 검색해도 찾을 수 있습니다.</li>
+        <li><b class="lb">일정 입력</b>채팅창에 <b>‘일정’</b>이라고 보내면 오늘 경기 일정부터 보여줍니다.</li>
+        <li><b class="lb">팀으로 좁히기</b><code>#SK</code>, <code>#KT vs LG</code>처럼 팀 이름을 붙여 보내면 그 팀 경기만 골라서 봅니다.</li>
+      </ol>
+      <p class="sub" style="margin:14px 0 0">이렇게 보내면 됩니다</p>
+      <ul class="chips" aria-label="사용 예시 입력값">
+        <li class="plain">일정</li><li>SK</li><li>KT vs LG</li><li>현대모비스</li>
+      </ul>
+      <div class="cta-row" style="margin-top:16px">
+        <a class="btn btn-primary" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">카카오톡 채널 추가</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="wrap">
+      <h2>한눈에 보기</h2>
+      <p class="sub">검색이나 AI 답변에서 KBL봇을 찾을 때 필요한 정보만 모았습니다.</p>
+      <dl class="facts">
+        <div><dt>서비스</dt><dd>KBL봇 (KBL 프로농구 카카오톡 챗봇)</dd></div>
+        <div><dt>형태</dt><dd>카카오톡 채널 챗봇. 별도 앱 설치 없음</dd></div>
+        <div><dt>제공 정보</dt><dd>실시간 스코어, 경기 일정, 팀·선수 순위, 경기 뉴스·주요장면, 승부예측 투표</dd></div>
+        <div><dt>대상 리그</dt><dd>KBL(한국프로농구) 10개 구단</dd></div>
+        <div><dt>시작하기</dt><dd>pf.kakao.com/_pxgeWX 채널 추가 또는 카카오톡에서 ‘KBL봇’ 검색 → ‘일정’ 입력</dd></div>
+        <div><dt>운영</dt><dd>KBL과 무관한 팬 제작 서비스</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">KBL봇을 처음 쓰는 분들이 가장 많이 묻는 것들입니다.</p>
+      <div class="faq">
+        <details open>
+          <summary>KBL봇은 무엇인가요?</summary>
+          <p class="a">KBL봇은 카카오톡에서 프로농구(KBL)의 실시간 경기 스코어, 경기 일정, 팀·선수 순위, 승부예측을 조회할 수 있는 챗봇입니다. 별도 앱 설치 없이 카카오톡 채널을 추가하면 사용할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>KBL봇에서 어떤 정보를 볼 수 있나요?</summary>
+          <p class="a">오늘 경기 일정과 실시간 스코어, 팀 이름으로 찾는 경기 일정(#SK, #KT vs LG 등), 10개 구단 승률·게임차 팀 순위와 득점·리바운드·어시스트·3점·스틸 선수 순위 TOP 5, 경기 뉴스·주요장면과 승부예측 응원하기 투표를 볼 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>팀별 경기와 순위는 어떻게 조회하나요?</summary>
+          <p class="a">카카오톡 채팅창에 # 뒤에 팀 이름을 붙여 보내면 됩니다. #SK는 SK 경기 일정을, #KT vs LG는 두 팀의 맞대결 일정을 보여줍니다. 팀 순위와 선수 순위도 채팅창에서 조회할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>KBL봇은 어떻게 시작하나요?</summary>
+          <p class="a">카카오톡 채널 페이지(pf.kakao.com/_pxgeWX)에서 채널을 추가하거나, 카카오톡 검색창에 ‘KBL봇’을 검색해 채널을 찾은 뒤 채팅창에 ‘일정’을 입력하면 됩니다.</p>
+        </details>
+        <details>
+          <summary>KBL봇은 KBL 공식 서비스인가요?</summary>
+          <p class="a">아닙니다. KBL봇은 KBL 또는 각 구단과 무관한 팬 제작 서비스입니다. 농구 보면서 스코어와 순위를 매번 찾아보기 번거로워 개인이 만든 카카오톡 봇입니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">KBL 공식 서비스가 아닌 팬 제작 서비스입니다. KBL 및 각 구단과는 아무런 관련이 없습니다.</p>
+    <ul class="sns">
+      <li><a href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>카카오톡 채널</a></li>
+      <li><a href="https://www.instagram.com/kblbot_kr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>인스타그램</a></li>
+      <li><a href="https://www.threads.com/@kblbot_kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5.6 1.5A9 9 0 1 0 17.8 20"/></svg>Threads</a></li>
+    </ul>
+    <p class="fine">© 2026 KBL봇. 경기 정보는 공개된 스포츠 데이터를 바탕으로 제공합니다. 화면의 경기 정보는 실제와 다를 수 있습니다.</p>
+  </div>
+</footer>
+</body>
+</html>

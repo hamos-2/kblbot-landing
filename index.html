@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBL봇 | 카카오톡에서 프로농구 점수·일정·순위 보는 팬 제작 챗봇</title>
+<meta name="description" content="크블 보다가 궁금할 때, 카카오톡에서 KBL 실시간 점수와 팀 일정, 10개 구단 순위, 선수 순위 TOP 5, 승부예측을 확인하세요. 채널 추가 한 번이면 앱 설치 없이 바로 씁니다.">
+<link rel="canonical" href="https://kblbot-kr.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="KBL봇">
+<meta name="keywords" content="KBL봇, KBL 챗봇, 프로농구 스코어, 카카오톡 봇, KBL 일정, KBL 순위, 농구 승부예측">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KBL봇">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="KBL봇 | 카톡에서 바로 보는 프로농구 점수·순위">
+<meta property="og:description" content="크블 보다가 궁금할 때, 카카오톡에서 KBL 실시간 점수와 팀 일정, 10개 구단 순위, 선수 순위 TOP 5, 승부예측을 확인하세요. 채널 추가 한 번이면 앱 설치 없이 바로 씁니다.">
+<meta property="og:url" content="https://kblbot-kr.pages.dev/">
+<meta property="og:image" content="https://kblbot-kr.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="카카오톡 KBL봇 채팅 예시 화면">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KBL봇 | 카톡에서 바로 보는 프로농구 점수·순위">
+<meta name="twitter:description" content="KBL 실시간 점수·일정·10개 구단 순위·선수 TOP 5·승부예측, 카카오톡 채널 추가 한 번으로. 팬이 만든 비공식 챗봇.">
+<meta name="twitter:image" content="https://kblbot-kr.pages.dev/assets/og.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kblbot-kr.pages.dev/#app",
+      "name": "KBL봇",
+      "alternateName": ["KBL 봇", "크블봇", "KBL 카카오톡 봇", "프로농구 카카오톡 챗봇"],
+      "applicationCategory": "SportsApplication",
+      "applicationSubCategory": "카카오톡 챗봇",
+      "operatingSystem": "KakaoTalk (카카오톡)",
+      "url": "https://kblbot-kr.pages.dev/",
+      "description": "KBL봇은 카카오톡에서 프로농구(KBL)의 경기 스코어, 일정, 순위, 승부예측을 조회할 수 있는 비공식 팬 제작 챗봇입니다.",
+      "inLanguage": "ko-KR",
+      "image": "https://kblbot-kr.pages.dev/assets/og.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "오늘 경기 일정과 실시간 스코어 조회",
+        "#팀이름 검색으로 팀 경기 일정·맞대결 조회 (예: #SK, #KT vs LG)",
+        "10개 구단 승률·게임차 팀 순위와 득점·리바운드·어시스트·3점·스틸 선수 순위 TOP 5",
+        "경기 뉴스·주요장면 안내와 승부예측 응원하기 투표"
+      ],
+      "sameAs": [
+        "https://pf.kakao.com/_pxgeWX",
+        "https://www.instagram.com/kblbot_kr/",
+        "https://www.threads.com/@kblbot_kr"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "KBL봇",
+        "url": "https://kblbot-kr.pages.dev/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kblbot-kr.pages.dev/#faq",
+      "inLanguage": "ko-KR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "KBL봇은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KBL봇은 카카오톡에서 프로농구(KBL)의 경기 스코어, 일정, 순위, 승부예측을 조회할 수 있는 비공식 팬 제작 챗봇입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "KBL봇은 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 카카오톡 채널 추가만 하면 무료로 쓸 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카카오톡에서 ‘KBL봇’을 검색해 채널을 추가하고, 채팅창에 ‘일정’이나 #SK처럼 보내면 카드로 답이 옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "앱을 설치해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 카카오톡 채팅창에서 바로 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 명령을 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "#SK, #KT vs LG, 일정, 결과, 팀순위, 선수순위, 응원하기처럼 팀 이름이나 기능을 그대로 입력합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실시간 점수는 정확한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비공식 팬 제작 챗봇이라 경기 종료 반영에 지연이 있을 수 있어요. 정확한 기록은 KBL 공식 발표를 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "KBL봇은 KBL 공식 서비스인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. KBL봇은 한국프로농구연맹(KBL) 및 각 구단과 무관한 팬 제작 비공식 서비스입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kblbot-kr.pages.dev/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "KBL봇 홈", "item": "https://kblbot-kr.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "무엇을 할 수 있나요", "item": "https://kblbot-kr.pages.dev/#features"},
+        {"@type": "ListItem", "position": 3, "name": "사용 방법", "item": "https://kblbot-kr.pages.dev/#howto"},
+        {"@type": "ListItem", "position": 4, "name": "자주 묻는 질문", "item": "https://kblbot-kr.pages.dev/#faq"}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    /* color */
+    --bg:#FFFFFF;
+    --bg-section:#F7F8FA;
+    --bg-talk:#BACEE0;
+    --kakao:#FEE500;
+    --kakao-hover:#FFEB3B;
+    --kakao-press:#F2D900;
+    --ink:#191919;
+    --ink-2:#4A4F55;
+    --ink-3:#667085;
+    --line:#E6E8EB;
+    --line-2:#EFF1F4;
+    --bubble-me:#FEE500;
+    --bubble-bot:#FFFFFF;
+    --focus:#1A73E8;
+    /* radius */
+    --r-sm:8px;
+    --r-md:12px;
+    --r-lg:18px;
+    --r-bubble:14px;
+    /* shadow */
+    --sh-1:0 1px 2px rgba(0,0,0,.06);
+    --sh-2:0 4px 16px rgba(0,0,0,.08);
+    --sh-3:0 12px 32px rgba(25,25,25,.12);
+    --sh-bubble:0 1px 1px rgba(0,0,0,.08);
+    /* layer */
+    --z-base:0;
+    --z-content:1;
+    --z-sticky:40;
+    --z-header:50;
+    --z-modal:100;
+    /* layout */
+    --container:1120px;
+    --pad:16px;
+    --track:-0.02em;
+    --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (min-width:390px){ :root{ --pad:20px } }
+  @media (min-width:768px){ :root{ --pad:28px } }
+  @media (min-width:1024px){ :root{ --pad:40px } }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:clamp(.9375rem,.9rem + .2vw,1.0625rem);line-height:1.65;
+    letter-spacing:var(--track);word-break:keep-all;overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (max-width:1023px){ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))} }
+  a{color:inherit}
+  img,svg,video{max-width:100%;height:auto}
+  img{display:block}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(100% - 2 * var(--pad),var(--container));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 var(--r-sm) 0;z-index:var(--z-modal)}
+  .skip:focus{left:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ── 버튼 ───────────────────────────────────────────────── */
+  .btn-kakao{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 24px;border:0;border-radius:var(--r-md);
+    background:var(--kakao);color:var(--ink);
+    font-family:inherit;font-weight:700;font-size:1rem;line-height:1;letter-spacing:-0.01em;
+    text-decoration:none;cursor:pointer;
+    transition:background .15s,transform .05s,box-shadow .15s;
+  }
+  .btn-kakao:hover{background:var(--kakao-hover);box-shadow:var(--sh-2)}
+  .btn-kakao:active{background:var(--kakao-press);transform:translateY(1px)}
+  .btn-kakao svg{width:20px;height:20px;flex:none}
+  .btn-kakao--wide{width:100%}
+
+  /* ── 헤더 ───────────────────────────────────────────────── */
+  .site-header{
+    position:sticky;top:0;z-index:var(--z-header);
+    background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:1.0625rem;line-height:1.1;letter-spacing:-0.03em;color:var(--ink);min-height:44px}
+  .brand__mark{width:30px;height:30px;border-radius:9px;background:var(--kakao);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .brand__mark svg{width:18px;height:18px}
+  .brand small{display:block;font-size:.6875rem;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+  .hd__nav{display:none;gap:4px;margin-left:auto}
+  .hd__nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--r-sm);font-size:.875rem;font-weight:600;color:var(--ink-2);text-decoration:none}
+  .hd__nav a:hover{background:var(--bg-section);color:var(--ink)}
+  .hd__cta{min-height:44px;padding:0 14px;font-size:.8125rem;flex:none}
+  @media (min-width:900px){
+    .hd__nav{display:flex}
+    .hd__cta{min-height:44px;padding:0 18px;font-size:.875rem}
+  }
+
+  /* ── 히어로 ─────────────────────────────────────────────── */
+  .hero{padding:32px 0 40px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;
+    background:radial-gradient(60% 60% at 50% 40%,rgba(254,229,0,.12),transparent 70%);
+    z-index:var(--z-base);pointer-events:none;
+  }
+  .hero__grid{display:grid;gap:30px;position:relative;z-index:var(--z-content)}
+  .hero__copy{min-width:0}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--kakao);color:var(--ink);border-radius:999px;
+    padding:6px 12px;font-size:clamp(.6875rem,.67rem + .1vw,.75rem);font-weight:700;line-height:1;letter-spacing:.01em;
+  }
+  .badge__dot{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+  h1{
+    margin:16px 0 0;
+    font-size:clamp(1.75rem,1.2rem + 2.6vw,2.75rem);
+    line-height:1.25;font-weight:700;letter-spacing:-0.03em;
+  }
+  h1 .hl{box-shadow:inset 0 -.32em 0 rgba(254,229,0,.72);padding:0 .08em}
+  .lead{margin:16px 0 0;max-width:32em;color:var(--ink-2);font-size:clamp(.9375rem,.9rem + .2vw,1.0625rem);line-height:1.65}
+  .lead b{color:var(--ink);font-weight:600}
+  .hero__cta{margin-top:22px;max-width:420px}
+  .hero__note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px;font-size:.8125rem;color:var(--ink-2);line-height:1.5}
+  .hero__note .txt-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .safe{margin:14px 0 0;font-size:.75rem;line-height:1.55;color:var(--ink-3)}
+  .safe b{color:var(--ink-2);font-weight:700}
+
+  @media (min-width:768px){
+    .hero{padding:56px 0 64px}
+    .hero__grid{grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  }
+  @media (min-width:1024px){
+    .hero{padding:72px 0 80px}
+  }
+
+  /* ── 카카오톡 체험 (톡 캔버스) ──────────────────────────── */
+  .talk-wrap{min-width:0;margin:0 auto;max-width:420px;width:100%}
+  .talk{
+    position:relative;z-index:var(--z-content);
+    background:var(--bg-talk);
+    border:1px solid rgba(25,25,25,.08);
+    border-radius:22px;overflow:hidden;
+    box-shadow:var(--sh-3),0 2px 6px rgba(25,25,25,.06);
+    display:flex;flex-direction:column;
+  }
+  .talk__top{
+    display:flex;align-items:center;gap:8px;min-height:50px;padding:0 10px;
+    background:rgba(255,255,255,.34);
+    border-bottom:1px solid rgba(25,25,25,.08);
+    flex:none;
+  }
+  .talk__icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#26303B;flex:none}
+  .talk__icon svg{width:16px;height:16px}
+  .talk__title{display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;font-weight:700;letter-spacing:-0.02em;color:#101418;margin-inline:auto}
+  .talk__title em{font-style:normal;font-size:.625rem;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:2px 5px;letter-spacing:0}
+  .talk__flag{font-size:.625rem;font-weight:700;letter-spacing:.04em;color:#101418;background:rgba(255,255,255,.78);border:1px solid rgba(25,25,25,.14);border-radius:999px;padding:3px 8px;flex:none}
+  .talk__body{
+    padding:12px 12px 16px;display:flex;flex-direction:column;gap:0;
+    height:clamp(280px,44vh,380px);overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:rgba(25,25,25,.25) transparent;
+  }
+  .talk__day{align-self:center;margin:2px 0 10px;font-size:.6875rem;font-weight:600;color:#33414F;background:rgba(255,255,255,.58);border-radius:999px;padding:3px 12px;flex:none}
+  .msg{display:flex;align-items:flex-start;gap:6px;margin-top:14px;min-width:0}
+  .msg:first-of-type{margin-top:0}
+  .msg--me{justify-content:flex-end;align-items:center;gap:5px}
+  .msg__avatar{width:28px;height:28px;border-radius:50%;background:var(--kakao);color:var(--ink);font-weight:700;font-size:.6875rem;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+  .msg__col{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:86%}
+  .msg__who{font-size:.6875rem;font-weight:600;color:#28323C;padding-left:2px}
+  .msg__time{font-size:.625rem;color:#3F4C59;flex:none;padding-bottom:2px}
+  .bubble{
+    position:relative;margin:0;max-width:88%;
+    padding:9px 12px;border-radius:var(--r-bubble);
+    background:var(--bubble-bot);color:#101418;
+    font-size:clamp(.875rem,.85rem + .15vw,.9375rem);line-height:1.5;letter-spacing:-0.01em;
+    box-shadow:var(--sh-bubble);
+  }
+  .bubble--bot{border-top-left-radius:4px}
+  .bubble--bot::before{
+    content:"";position:absolute;left:-5px;top:0;width:0;height:0;
+    border-right:6px solid var(--bubble-bot);
+    border-bottom:7px solid transparent;
+  }
+  .bubble--me{
+    background:var(--bubble-me);border:1px solid rgba(25,25,25,.06);
+    border-top-right-radius:4px;font-weight:700;
+  }
+  .bubble--me::before{
+    content:"";position:absolute;right:-5px;top:0;width:0;height:0;
+    border-left:6px solid var(--bubble-me);
+    border-bottom:7px solid transparent;
+  }
+  .msg__col .bubble{max-width:100%}
+
+  /* 봇 카드 */
+  .kcard{background:#fff;border-radius:var(--r-bubble);border-top-left-radius:4px;overflow:hidden;box-shadow:var(--sh-bubble)}
+  .kcard__head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink);color:#fff;padding:8px 11px;font-size:.75rem;font-weight:700;letter-spacing:-0.01em}
+  .kcard__tag{flex:none;font-size:.625rem;font-weight:700;letter-spacing:.04em;background:var(--kakao);color:var(--ink);border-radius:4px;padding:2px 6px}
+  .kcard__score{display:flex;align-items:baseline;justify-content:center;gap:9px;padding:12px 8px 4px;font-variant-numeric:tabular-nums}
+  .kcard__score .t{font-size:.8125rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+  .kcard__score .n{font-size:1.625rem;font-weight:700;line-height:1;letter-spacing:-0.03em}
+  .kcard__score .n.lose{color:var(--ink-2)}
+  .kcard__score .c{font-size:1.125rem;font-weight:700;color:var(--ink-3)}
+  .kcard__meta{text-align:center;font-size:.6875rem;color:var(--ink-2);padding:0 8px 10px;font-variant-numeric:tabular-nums}
+  .kcard__next{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;margin:0 11px;padding:8px 0;border-top:1px solid var(--line-2);font-size:.6875rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .kcard__next b{color:var(--ink);font-weight:700}
+  .kcard__foot{padding:7px 11px;background:var(--bg-section);border-top:1px solid var(--line-2);color:var(--ink-2);font-size:.6875rem;font-weight:700;text-align:center}
+
+  /* 퀵리플라이 */
+  .talk__chips{
+    display:flex;gap:8px;padding:10px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    background:rgba(255,255,255,.3);border-top:1px solid rgba(25,25,25,.08);flex:none;
+  }
+  .chip{
+    flex:none;scroll-snap-align:start;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:44px;min-height:44px;padding:0 12px;
+    border:1px solid rgba(25,25,25,.12);border-radius:999px;
+    background:#fff;color:var(--ink);
+    font-family:inherit;font-weight:600;font-size:.875rem;line-height:1;letter-spacing:-0.01em;
+    cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s,box-shadow .15s;
+  }
+  .chip:hover{background:var(--bg-section)}
+  .chip:active{background:#F0F1F3}
+  .chip.is-active{background:var(--kakao);border-color:var(--kakao);box-shadow:var(--sh-1)}
+  .talk__input{display:flex;align-items:center;gap:8px;padding:8px 10px 10px;background:rgba(255,255,255,.3);flex:none}
+  .talk__field{flex:1;min-width:0;height:34px;border-radius:999px;background:rgba(255,255,255,.9);display:flex;align-items:center;padding:0 14px;font-size:.75rem;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+  .talk__send{flex:none;height:34px;border-radius:999px;background:var(--kakao);color:var(--ink);font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;padding:0 13px}
+  .talk__cap{margin:12px 2px 0;font-size:.75rem;line-height:1.55;color:var(--ink-2);text-align:center}
+  .talk__cap b{color:var(--ink);font-weight:700}
+  .talk__hint{margin:8px 2px 0;font-size:.75rem;line-height:1.5;color:var(--ink-3);text-align:center}
+
+  /* ── 섹션 ───────────────────────────────────────────────── */
+  .section{padding:48px 0}
+  .section--soft{background:var(--bg-section)}
+  @media (min-width:768px){ .section{padding:72px 0} }
+  @media (min-width:1024px){ .section{padding:96px 0} }
+  .kicker{display:block;margin:0 0 10px;font-size:.75rem;font-weight:700;letter-spacing:.02em;color:var(--ink-3)}
+  h2{
+    margin:0;font-size:clamp(1.375rem,1.1rem + 1.4vw,2rem);
+    line-height:1.3;font-weight:700;letter-spacing:-0.025em;
+  }
+  .section__lead{margin:12px 0 0;max-width:40em;color:var(--ink-2);font-size:1rem;line-height:1.6}
+  .section__lead b{color:var(--ink);font-weight:600}
+  .section__cta{margin-top:26px;width:100%;max-width:380px}
+  section[id]{scroll-margin-top:68px}
+
+  /* 기능 카드 */
+  .cards{display:grid;gap:12px;margin-top:26px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:20px 18px 22px;min-width:0;box-shadow:var(--sh-1);
+  }
+  .card__no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:6px;background:var(--kakao);color:var(--ink);font-size:.6875rem;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:1.0625rem;line-height:1.4;font-weight:700;letter-spacing:-0.025em}
+  .card p{margin:0;color:var(--ink-2);font-size:.9375rem;line-height:1.6}
+  @media (min-width:640px){ .cards{grid-template-columns:1fr 1fr;gap:14px} }
+  @media (min-width:1080px){ .cards{grid-template-columns:repeat(4,1fr)} }
+
+  code.k{font-family:inherit;font-weight:700;color:var(--ink);background:var(--bg-section);border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:.9em;white-space:nowrap;letter-spacing:-0.01em}
+
+  /* 표 (모바일: 카드 스택) */
+  .tbl{margin-top:26px}
+  .tbl__wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;text-align:left}
+  th,td{padding:13px 16px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  thead th{font-size:.75rem;letter-spacing:.03em;font-weight:700;color:var(--ink-2);background:var(--bg-section);border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody th{font-size:.875rem;font-weight:700;color:var(--ink);white-space:nowrap}
+  td{font-size:.9375rem;color:var(--ink-2);line-height:1.55}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  td .ex{color:var(--ink-3);font-size:.8125rem}
+  .tbl__foot{margin:12px 0 0;font-size:.75rem;line-height:1.6;color:var(--ink-3)}
+  .tbl__foot b{color:var(--ink-2)}
+  @media (max-width:639px){
+    .tbl__wrap{overflow:visible;border:0;background:transparent;border-radius:0}
+    table.cardify,table.cardify tbody,table.cardify tr,table.cardify td,table.cardify tbody th{display:block;width:100%}
+    table.cardify thead{display:none}
+    table.cardify tr{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:6px 2px;margin-bottom:10px;box-shadow:var(--sh-1)}
+    table.cardify td,table.cardify tbody th{
+      display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+      border:0;padding:7px 14px;text-align:right;white-space:normal;
+    }
+    table.cardify td::before,table.cardify tbody th::before{
+      content:attr(data-label);flex:none;min-width:64px;text-align:left;
+      font-size:.75rem;font-weight:700;color:var(--ink-3);letter-spacing:.02em;
+    }
+    table.cardify tbody th{display:block;padding-top:10px;padding-bottom:2px;font-size:.9375rem;text-align:left;line-height:1.9}
+    table.cardify tbody th::before{content:"";min-width:0;display:none}
+    table.cardify tr td:last-child,table.cardify tr th:last-child{padding-bottom:12px}
+  }
+
+  @media (min-width:640px){
+    .tbl--compare thead th:nth-child(2){background:var(--kakao);color:var(--ink);border-bottom-color:var(--line)}
+    .tbl--compare td.kbl{background:rgba(254,229,0,.16);color:var(--ink);font-weight:600}
+  }
+
+  /* 사용 방법 */
+  .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+  .steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 20px;box-shadow:var(--sh-1)}
+  .steps .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--kakao);color:var(--ink);font-weight:700;font-size:.875rem;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;margin-top:1px}
+  .steps h3{margin:0 0 4px;font-size:1.0625rem;font-weight:700;letter-spacing:-0.025em;line-height:1.4}
+  .steps p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
+  @media (min-width:768px){ .steps{grid-template-columns:repeat(3,1fr);gap:14px} }
+
+  /* 만든 사람 */
+  .about{display:grid;gap:14px;margin-top:26px}
+  .quote{margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--kakao);border-radius:var(--r-lg);padding:24px 20px;box-shadow:var(--sh-1)}
+  .quote blockquote{margin:0;font-size:1.125rem;line-height:1.5;font-weight:700;letter-spacing:-0.03em}
+  .quote figcaption{margin-top:12px;font-size:.75rem;color:var(--ink-3);font-weight:600}
+  .def{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 20px;box-shadow:var(--sh-1);min-width:0}
+  .def__lbl{margin:0 0 8px;font-size:.75rem;font-weight:700;letter-spacing:.02em;color:var(--ink-3)}
+  .def__title{margin:0 0 8px;font-size:1rem;font-weight:700;letter-spacing:-0.02em}
+  .def__text{margin:0;font-size:1rem;line-height:1.7;color:var(--ink);font-weight:500}
+  @media (min-width:768px){ .about{grid-template-columns:1fr 1fr;gap:16px;align-items:start} .quote blockquote{font-size:1.1875rem} }
+
+  /* FAQ */
+  .faq{display:grid;gap:8px;margin-top:26px;max-width:820px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1)}
+  .faq summary{
+    position:relative;cursor:pointer;list-style:none;
+    min-height:56px;padding:17px 46px 17px 18px;
+    font-size:.9375rem;font-weight:700;line-height:1.5;letter-spacing:-0.02em;color:var(--ink);
+    display:flex;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;
+    border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);
+    transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
+  }
+  .faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  .faq .a{margin:0;padding:0 18px 18px;color:var(--ink-2);font-size:.9375rem;line-height:1.65}
+
+  /* 마지막 CTA */
+  .final{padding:56px 0 64px}
+  .final__in{
+    background:var(--bg-section);border:1px solid var(--line);border-radius:24px;
+    padding:32px 22px;display:flex;flex-direction:column;gap:18px;
+  }
+  .final__in h2{font-size:clamp(1.25rem,1.05rem + 1vw,1.75rem)}
+  .final__in p{margin:8px 0 0;color:var(--ink-2);font-size:.9375rem;line-height:1.6}
+  .final .btn-kakao{width:100%}
+  @media (min-width:768px){
+    .final{padding:80px 0 88px}
+    .final__in{flex-direction:row;align-items:center;justify-content:space-between;gap:32px;padding:40px 36px}
+    .final .btn-kakao{width:auto;min-width:260px;flex:none}
+  }
+
+  /* 푸터 */
+  .site-footer{background:var(--ink);color:#E9EAEC;padding:36px 0 28px}
+  @media (min-width:1024px){ .site-footer{padding:44px 0 48px} }
+  .ft__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .ft__brand{display:inline-flex;align-items:center;gap:10px;font-size:1.0625rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1}
+  .ft__brand small{display:block;font-size:.6875rem;font-weight:500;color:#A9AEB5;letter-spacing:0;margin-top:2px}
+  .sns{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .sns a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;text-decoration:none;font-size:.8125rem;font-weight:600}
+  .sns a:hover{border-color:rgba(255,255,255,.5)}
+  .sns svg{width:15px;height:15px;flex:none}
+  .notices{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+  .notices li{font-size:.8125rem;line-height:1.6;color:#B4B8BE}
+  .notices b{color:#fff;font-weight:700;margin-right:6px}
+  .ft__bottom{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.75rem;color:#9BA0A7}
+
+  /* 모바일 하단 고정 CTA */
+  .sticky-cta{
+    position:fixed;bottom:0;left:0;right:0;z-index:var(--z-sticky);
+    display:flex;align-items:center;gap:10px;
+    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+  }
+  .sticky-cta .btn-kakao{flex:1 1 auto;min-height:54px}
+  .sticky-cta__link{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 10px;font-size:.8125rem;font-weight:700;color:var(--ink-2);
+    text-decoration:none;border-radius:var(--r-sm);
+  }
+  .sticky-cta__link:hover{background:var(--bg-section);color:var(--ink)}
+  @media (min-width:1024px){ .sticky-cta{display:none} }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap hd">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.5 1.6 4.7 4.1 6.1l-1 3.4c-.1.4.3.7.7.5l4-2.6c.4.1.9.1 1.4.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg>
+      </span>
+      <span>KBL봇<small>카카오톡 프로농구 챗봇</small></span>
+    </a>
+    <nav class="hd__nav" aria-label="주요 메뉴">
+      <a href="#features">기능</a>
+      <a href="#howto">사용 방법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn-kakao hd__cta" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">채널 추가</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="badge"><span class="badge__dot" aria-hidden="true"></span>1인 팬이 만든 카카오톡 챗봇</p>
+        <h1 id="hero-title">프로농구 스코어·순위,<br><span class="hl">카카오톡에서 바로</span></h1>
+        <p class="lead">크블 보다가 스코어 찾아보기 귀찮아서 직접 만든 카톡 봇입니다. <b>채널 추가 한 번</b>이면 앱 설치 없이 채팅창에서 바로 씁니다.</p>
+
+        <div class="hero__cta">
+          <a class="btn-kakao btn-kakao--wide" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+            채널 추가하고 채팅하기
+          </a>
+          <div class="hero__note">
+            <a class="txt-link" href="#howto">사용 방법 보기</a>
+            <span>링크가 안 열리면 카톡에서 ‘KBL봇’ 검색</span>
+          </div>
+        </div>
+        <p class="safe"><b>비공식 팬 제작 봇</b> · 화면은 예시 · 경기 종료 반영에 지연이 있을 수 있어요</p>
+      </div>
+
+      <div class="talk-wrap">
+        <div class="talk" data-talk>
+          <div class="talk__top">
+            <span class="talk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <span class="talk__title">KBL봇 <em>채널</em></span>
+            <span class="talk__flag">예시</span>
+          </div>
+
+          <div class="talk__body" data-talk-log aria-live="polite" aria-label="카카오톡 대화 예시">
+            <span class="talk__day">오늘</span>
+            <div class="msg msg--me">
+              <span class="msg__time">오후 7:02</span>
+              <p class="bubble bubble--me">#SK</p>
+            </div>
+            <div class="msg msg--bot">
+              <span class="msg__avatar" aria-hidden="true">K</span>
+              <div class="msg__col">
+                <span class="msg__who">KBL봇</span>
+                <p class="bubble bubble--bot">SK 나이츠 다음 경기랑 지금 스코어예요.</p>
+                <div class="kcard">
+                  <div class="kcard__head"><span>SK 나이츠</span><span class="kcard__tag">예시</span></div>
+                  <div class="kcard__score">
+                    <span class="t">SK</span><span class="n">84</span><span class="c">:</span><span class="n lose">79</span><span class="t">KT</span>
+                  </div>
+                  <div class="kcard__meta">4쿼터 · 5점차 리드</div>
+                  <div class="kcard__next"><b>다음 경기</b><span>금 19:00 · vs LG</span></div>
+                  <div class="kcard__foot">전체 일정·순위 보기</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="talk__chips" role="group" aria-label="톡 체험 퀵리플라이">
+            <button class="chip" type="button" data-key="#SK">#SK</button>
+            <button class="chip" type="button" data-key="#순위">#순위</button>
+            <button class="chip" type="button" data-key="#오늘경기">#오늘경기</button>
+            <button class="chip" type="button" data-key="#승부예측">#승부예측</button>
+          </div>
+
+          <div class="talk__input" aria-hidden="true">
+            <span class="talk__field">메시지 입력</span>
+            <span class="talk__send">전송</span>
+          </div>
+        </div>
+        <p class="talk__cap">화면 속 경기·스코어는 실제 결과가 아닌 <b>예시</b>입니다.</p>
+        <p class="talk__hint">칩을 누르면 봇 응답 예시가 이어집니다. 실제 전송은 채널에서 해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section section--soft" aria-labelledby="features-title">
+    <div class="wrap">
+      <span class="kicker">기능</span>
+      <h2 id="features-title">무엇을 할 수 있나요</h2>
+      <p class="section__lead">지금 동작하는 기능만 정리했습니다. 채팅창에 한 줄 보내면 카드로 답합니다.</p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card__no">01</span>
+          <h3>오늘 경기 &amp; 실시간 스코어</h3>
+          <p>오늘 열리는 KBL 경기 시간과 진행 중인 경기 점수를 카톡에서 바로 확인합니다.</p>
+        </article>
+        <article class="card">
+          <span class="card__no">02</span>
+          <h3><code class="k">#팀이름</code> 검색</h3>
+          <p><code class="k">#SK</code>, <code class="k">#KT vs LG</code>처럼 보내면 그 팀 경기 일정과 맞대결만 골라 줍니다.</p>
+        </article>
+        <article class="card">
+          <span class="card__no">03</span>
+          <h3>팀 순위 &amp; 선수 순위 TOP 5</h3>
+          <p>10개 구단 승률·게임차 순위와 득점·리바운드·어시스트 등 상위 선수 TOP 5를 보여줍니다.</p>
+        </article>
+        <article class="card">
+          <span class="card__no">04</span>
+          <h3>경기 뉴스·주요장면 &amp; 승부예측</h3>
+          <p>경기 전후 소식과 주요장면을 전하고, 응원하기 투표로 승부예측에 참여할 수 있습니다. 재미로 보는 참고용이에요.</p>
+        </article>
+      </div>
+
+      <a class="btn-kakao section__cta" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+        지금 채널 추가하기
+      </a>
+    </div>
+  </section>
+
+  <section id="commands" class="section" aria-labelledby="commands-title">
+    <div class="wrap">
+      <span class="kicker">입력과 결과</span>
+      <h2 id="commands-title">이렇게 보내면 이렇게 답해요</h2>
+      <p class="section__lead">카카오톡 채팅창에 아래처럼 그대로 입력하면 됩니다. 예시 문구는 화면 설명용입니다.</p>
+
+      <div class="tbl">
+        <div class="tbl__wrap">
+          <table class="cardify">
+            <caption class="sr-only">입력한 명령과 돌아오는 결과 (수치는 예시입니다)</caption>
+            <thead>
+              <tr><th scope="col">입력</th><th scope="col">결과</th><th scope="col">예시</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">일정</code></th>
+                <td data-label="결과">오늘 경기 시간과 이번 주 일정</td>
+                <td data-label="예시" class="num"><span class="ex">오늘 19:00 · SK vs LG</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">#SK</code></th>
+                <td data-label="결과">해당 팀 최근·예정 경기와 진행 점수</td>
+                <td data-label="예시" class="num"><span class="ex">SK 84 : 79 KT · 4쿼터</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">#KT vs LG</code></th>
+                <td data-label="결과">두 팀 맞대결 일정과 전적</td>
+                <td data-label="예시" class="num"><span class="ex">다음 맞대결 금 19:00</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">결과</code> / <code class="k">팀순위</code></th>
+                <td data-label="결과">경기 종료 스코어, 10개 구단 순위</td>
+                <td data-label="예시" class="num"><span class="ex">1위 SK …</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">선수순위</code></th>
+                <td data-label="결과">득점·리바운드·어시스트 등 상위 선수 TOP 5</td>
+                <td data-label="예시" class="num"><span class="ex">득점 1위 …</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="입력"><code class="k">응원하기</code></th>
+                <td data-label="결과">오늘 경기 승부예측 투표 (재미로 보기)</td>
+                <td data-label="예시" class="num"><span class="ex">응원 팀 선택</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl__foot">예시 문구는 실제 경기 결과가 아닙니다. <b>실제 스코어는 수집 시점에 따라 지연될 수 있어요.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="section section--soft" aria-labelledby="howto-title">
+    <div class="wrap">
+      <span class="kicker">사용 방법</span>
+      <h2 id="howto-title">채널 추가부터 조회까지, 3단계</h2>
+      <p class="section__lead">채널만 추가하면 바로 쓸 수 있습니다. 앱 설치도, 로그인도 없습니다.</p>
+
+      <ol class="steps">
+        <li>
+          <span class="no" aria-hidden="true">1</span>
+          <div>
+            <h3>채널 추가</h3>
+            <p>카톡에서 ‘KBL봇’을 검색하거나 아래 버튼으로 카카오톡 채널을 추가합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">2</span>
+          <div>
+            <h3>채팅창에 한 마디</h3>
+            <p>‘일정’을 보내면 오늘 경기부터, <code class="k">#SK</code>처럼 보내면 그 팀 경기만 보여줍니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">3</span>
+          <div>
+            <h3>카드로 바로 확인</h3>
+            <p>답장으로 온 카드에서 스코어와 순위를 바로 봅니다. 링크가 안 열리면 카톡에서 ‘KBL봇’ 검색.</p>
+          </div>
+        </li>
+      </ol>
+
+      <a class="btn-kakao section__cta" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+        카톡에서 KBL봇 채널 추가
+      </a>
+    </div>
+  </section>
+
+  <section id="compare" class="section" aria-labelledby="compare-title">
+    <div class="wrap">
+      <span class="kicker">비교</span>
+      <h2 id="compare-title">스코어·순위, 어디서 보시나요</h2>
+      <p class="section__lead">강점은 기능 독점이 아니라 <b>카톡 안에서 끝나는 동선</b>입니다.</p>
+
+      <div class="tbl">
+        <div class="tbl__wrap">
+          <table class="cardify tbl--compare">
+            <caption class="sr-only">KBL봇과 네이버·다음 스포츠, KBL 공식앱, 코트사이드 비교</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">KBL봇</th><th scope="col">네이버/다음</th><th scope="col">KBL 공식앱</th><th scope="col">코트사이드</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="구분">여는 방법</th>
+                <td class="kbl" data-label="KBL봇">카톡 채널 → #SK</td>
+                <td data-label="네이버/다음">포털 검색·탭 이동</td>
+                <td data-label="KBL 공식앱">앱 설치·계정</td>
+                <td data-label="코트사이드">웹 접속</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="구분">스코어 확인</th>
+                <td class="kbl" data-label="KBL봇">명령어 하나로 즉시</td>
+                <td data-label="네이버/다음">중계 페이지까지 이동</td>
+                <td data-label="KBL 공식앱">앱 내 탐색</td>
+                <td data-label="코트사이드">문자중계·AI 분석</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="구분">필요한 것만</th>
+                <td class="kbl" data-label="KBL봇">일정·순위·TOP 5</td>
+                <td data-label="네이버/다음">전 종목·광고 혼재</td>
+                <td data-label="KBL 공식앱">티켓·몰 등 종합</td>
+                <td data-label="코트사이드">분석 리포트 중심</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="구분">성격</th>
+                <td class="kbl" data-label="KBL봇">1인 팬 제작 비공식</td>
+                <td data-label="네이버/다음">포털</td>
+                <td data-label="KBL 공식앱">연맹 공식</td>
+                <td data-label="코트사이드">데이터 분석 플랫폼</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl__foot">비교는 2026년 12월 각 서비스 공개 화면 기준입니다. 코트사이드도 실시간 문자중계와 AI 승률 분석을 제공합니다. KBL봇은 스코어·일정·순위·승부예측을 카톡에서 빠르게 보는 데 집중합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section section--soft" aria-labelledby="about-title">
+    <div class="wrap">
+      <span class="kicker">만든 사람</span>
+      <h2 id="about-title">누가, 왜 만들었나</h2>
+
+      <div class="about">
+        <figure class="quote">
+          <blockquote>“크블 보다가 스코어·순위 매번 찾아보기 귀찮아서 직접 만든 카톡 봇”</blockquote>
+          <figcaption>KBL봇 제작자</figcaption>
+        </figure>
+        <div class="def">
+          <p class="def__lbl">한 줄 정의</p>
+          <h3 class="def__title">KBL봇이란</h3>
+          <p class="def__text" id="definition">KBL봇은 카카오톡에서 프로농구(KBL)의 경기 스코어, 일정, 순위, 승부예측을 조회할 수 있는 비공식 팬 제작 챗봇입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="kicker">FAQ</span>
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <p class="section__lead">KBL봇을 처음 쓰는 분들이 가장 많이 묻는 것들입니다.</p>
+
+      <div class="faq">
+        <details open>
+          <summary>KBL봇은 무엇인가요?</summary>
+          <p class="a">KBL봇은 카카오톡에서 프로농구(KBL)의 경기 스코어, 일정, 순위, 승부예측을 조회할 수 있는 비공식 팬 제작 챗봇입니다.</p>
+        </details>
+        <details>
+          <summary>KBL봇은 무료인가요?</summary>
+          <p class="a">네, 카카오톡 채널 추가만 하면 무료로 쓸 수 있어요.</p>
+        </details>
+        <details>
+          <summary>어떻게 쓰나요?</summary>
+          <p class="a">카카오톡에서 ‘KBL봇’을 검색해 채널을 추가하고, 채팅창에 ‘일정’이나 #SK처럼 보내면 카드로 답이 옵니다.</p>
+        </details>
+        <details>
+          <summary>앱을 설치해야 하나요?</summary>
+          <p class="a">아니요. 카카오톡 채팅창에서 바로 씁니다.</p>
+        </details>
+        <details>
+          <summary>어떤 명령을 입력하나요?</summary>
+          <p class="a">#SK, #KT vs LG, 일정, 결과, 팀순위, 선수순위, 응원하기처럼 팀 이름이나 기능을 그대로 입력합니다.</p>
+        </details>
+        <details>
+          <summary>실시간 점수는 정확한가요?</summary>
+          <p class="a">비공식 팬 제작 챗봇이라 경기 종료 반영에 지연이 있을 수 있어요. 정확한 기록은 KBL 공식 발표를 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>KBL봇은 KBL 공식 서비스인가요?</summary>
+          <p class="a">아니요. KBL봇은 한국프로농구연맹(KBL) 및 각 구단과 무관한 팬 제작 비공식 서비스입니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="final__in">
+        <div>
+          <h2 id="final-title">오늘 경기 점수, 카톡에서 바로 확인하세요</h2>
+          <p>채널 추가 한 번이면 끝. 채팅창에 ‘일정’ 한 마디면 오늘 경기 카드가 옵니다.</p>
+        </div>
+        <a class="btn-kakao" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+          카카오톡 채널 추가
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.5 1.6 4.7 4.1 6.1l-1 3.4c-.1.4.3.7.7.5l4-2.6c.4.1.9.1 1.4.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg>
+        </span>
+        <span>KBL봇<small>카카오톡 프로농구 챗봇</small></span>
+      </div>
+      <ul class="sns">
+        <li><a href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+          카카오톡 채널</a></li>
+        <li><a href="https://www.instagram.com/kblbot_kr/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          인스타그램</a></li>
+        <li><a href="https://www.threads.com/@kblbot_kr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5.6 1.5A9 9 0 1 0 17.8 20"/></svg>
+          Threads</a></li>
+      </ul>
+    </div>
+
+    <ul class="notices">
+      <li><b>비공식 고지</b>KBL봇은 팬이 만든 비공식 서비스이며, 한국프로농구연맹(KBL) 및 각 구단과 무관합니다. KBL 공식 서비스가 아닌 팬 제작 서비스입니다.</li>
+      <li><b>예시·지연 고지</b>화면 속 경기·스코어는 예시입니다. 실제 스코어와 일정은 수집 시점에 따라 지연되거나 다를 수 있습니다.</li>
+      <li><b>승부예측 고지</b>승부예측은 재미로 보는 참고용이며 적중을 보장하지 않습니다.</li>
+    </ul>
+
+    <div class="ft__bottom">
+      <span>마지막 업데이트: 2026-12-17</span>
+      <span>© 2026 KBL봇</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" aria-label="채널 추가 바로가기">
+  <a class="btn-kakao" href="https://pf.kakao.com/_pxgeWX" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.3 2.6 10.4c0 2.6 1.7 4.9 4.3 6.3l-1 3.6c-.1.4.3.7.7.5l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.4 9.4-7.5S17.2 3 12 3z"/></svg>
+    카카오톡 채널 추가
+  </a>
+  <a class="sticky-cta__link" href="#howto">사용 방법</a>
+</div>
+
+<script>
+(function () {
+  var talk = document.querySelector('[data-talk]');
+  if (!talk) return;
+  var log = talk.querySelector('[data-talk-log]');
+  var chips = Array.prototype.slice.call(talk.querySelectorAll('.chip'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var replies = {
+    '#SK': 'SK 나이츠 다음 경기랑 지금 스코어를 카드로 보내드릴게요. 순위도 같이 볼까요?',
+    '#순위': '10개 구단 순위와 득점·리바운드·어시스트 TOP 5를 카드로 보내드릴게요.',
+    '#오늘경기': '오늘 열리는 KBL 경기와 진행 중인 점수를 시간순으로 보내드릴게요.',
+    '#승부예측': '오늘 경기 승부예측을 열었어요. 응원하는 팀을 골라 주세요. 재미로 보는 투표예요.'
+  };
+
+  function scrollEnd() {
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function appendMine(text) {
+    var row = document.createElement('div');
+    row.className = 'msg msg--me';
+    var time = document.createElement('span');
+    time.className = 'msg__time';
+    time.textContent = '지금';
+    var bubble = document.createElement('p');
+    bubble.className = 'bubble bubble--me';
+    bubble.textContent = text;
+    row.appendChild(time);
+    row.appendChild(bubble);
+    log.appendChild(row);
+    scrollEnd();
+  }
+
+  function appendBot(text, typing) {
+    var row = document.createElement('div');
+    row.className = 'msg msg--bot';
+    var avatar = document.createElement('span');
+    avatar.className = 'msg__avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = 'K';
+    var col = document.createElement('div');
+    col.className = 'msg__col';
+    var who = document.createElement('span');
+    who.className = 'msg__who';
+    who.textContent = 'KBL봇';
+    var bubble = document.createElement('p');
+    bubble.className = 'bubble bubble--bot';
+    bubble.textContent = typing ? '…' : text;
+    col.appendChild(who);
+    col.appendChild(bubble);
+    row.appendChild(avatar);
+    row.appendChild(col);
+    log.appendChild(row);
+    scrollEnd();
+    return bubble;
+  }
+
+  function trim() {
+    var rows = log.querySelectorAll('.msg');
+    var limit = 8;
+    for (var i = 0; i < rows.length - limit; i++) {
+      if (rows[i] && rows[i].parentNode) rows[i].parentNode.removeChild(rows[i]);
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-key');
+      var answer = replies[key] || '말씀하신 내용으로 카드를 만들어 보내드릴게요.';
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      appendMine(key);
+      if (reduce) {
+        appendBot(answer, false);
+        trim();
+        return;
+      }
+      var bubble = appendBot('', true);
+      window.setTimeout(function () {
+        bubble.textContent = answer;
+        trim();
+        scrollEnd();
+      }, 320);
+    });
+  });
+})();
+</script>
+</body>
+</html>
