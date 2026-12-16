@@ -33,7 +33,10 @@
 | `preview_desktop.png` | 데스크톱 1280×900 전체 스크린샷(검수용) |
 | `tools/render.py` | 위 미리보기·OG 이미지 재생성 |
 | `tools/validate.py` | 배포 전 검증(56개 항목, 실패 시 exit 1) |
-| `tools/audit.py` | Playwright 반응형·인터랙션 감사(360/390/768/1280, 오버플로·콘솔 에러·칩 클릭·sticky 표시) |
+| `tools/audit.py` | 로컬 파일 대상 Playwright 반응형·인터랙션 감사 |
+| `tools/audit_live.py` | **배포된 URL** 대상 같은 감사 + 뷰포트별 스크린샷 |
+| `tools/deploy_cloudflare.py` | Cloudflare Pages API 직접 업로드 배포(wrangler 불필요) |
+| `build_public.sh` | 배포용 `dist/` 생성(개발·검수 파일 제외) |
 | `tools/set_base_url.py` | 기준 URL(호스트) 일괄 교체 |
 
 ## 기준 URL
@@ -60,20 +63,25 @@ python3 tools/render.py     # preview_*.png, assets/og.png
 
 ## 배포
 
+**공개 URL: https://kblbot-kr.pages.dev/** (Cloudflare Pages 프로젝트 `kblbot-kr`, production, Access 없음/공개)
 공개 저장소: `https://github.com/hamos-2/kblbot-landing` (public, `main`)
 
-### A. Cloudflare Pages (루트 도메인, 배포 대상)
+### A. Cloudflare Pages 직접 업로드 (현재 방식, 2026-12-17 배포)
 
-프로젝트 이름을 `kblbot-kr`로 만들면 `https://kblbot-kr.pages.dev/`가 루트 경로로 잡혀
-canonical·sitemap·JSON-LD가 `https://kblbot-kr.pages.dev/` 그대로 맞습니다.
+토큰은 vault의 `CLOUDFLARE_API_TOKEN`(Account · Cloudflare Pages · Edit)을 쓰고, 값은 화면·파일에 남기지 않습니다.
 
-저장소에는 개발·검수 파일이 함께 있으므로, 배포 디렉터리는 `build_public.sh`가 만드는 `dist/`를 씁니다.
+```bash
+sh build_public.sh
+CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN" python3 tools/deploy_cloudflare.py --project kblbot-kr --dir dist
+```
 
-1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → `hamos-2/kblbot-landing` 선택
-2. Framework preset `None`, Build command `sh build_public.sh`, Build output directory `dist`
-3. Zero Trust Access는 걸지 않음(누구나 열람하는 공개 페이지)
-4. Deploy 후 `https://kblbot-kr.pages.dev/` 확인, 이후 `robots.txt`·`sitemap.xml`·`llms.txt`·`assets/og.png` 200 확인
-5. (선택) Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출
+`tools/deploy_cloudflare.py`가 하는 일: 계정 ID 조회 → 프로젝트 생성(없을 때만) → 파일별 `BLAKE3(base64 + 확장자)` 앞 32자 해시 → `upload-token` → `pages/assets/check-missing` → `pages/assets/upload` → `deployments` 생성(`manifest`) → deploy stage 성공까지 폴링.
+
+**주의**: 매니페스트 키는 선행 슬래시를 포함해야 한다(`/index.html`). 슬래시 없이 보내면 배포는 success로 보이지만 루트가 404가 된다.
+
+### B. Cloudflare 대시보드 Git 연동 (선택, 자동 배포)
+
+대시보드 로그인이 되는 기기에서 Workers & Pages → 프로젝트 `kblbot-kr` → Settings → Builds & deployments → Connect to Git → `hamos-2/kblbot-landing`, Framework preset `None`, Build command `sh build_public.sh`, Build output directory `dist`.
 
 ### B. GitHub Pages (대체, 대시보드 클릭 없이 CLI로 가능)
 
