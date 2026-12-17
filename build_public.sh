@@ -4,7 +4,7 @@
 set -e
 rm -rf dist
 mkdir -p dist/assets
-cp index.html robots.txt sitemap.xml llms.txt dist/
+cp index.html 404.html robots.txt sitemap.xml llms.txt dist/
 cp assets/favicon.svg assets/og.png dist/assets/
 echo "build_public.sh: dist/ $(find dist -type f | wc -l) files"
 find dist -type f | sort
